@@ -57,6 +57,9 @@ export default async function MarketsPage() {
                     <li key={`${place.county}-${place.city}-${place.postalCode}`}>
                       {place.city}, {place.county} County
                       {place.postalCode ? ` ${place.postalCode}` : ""}
+                      {place.bookable
+                        ? ". A booking can be accepted for this ZIP in this database. Contractor coverage is not claimed."
+                        : ""}
                     </li>
                   ))}
                 </ul>

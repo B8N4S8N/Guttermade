@@ -58,7 +58,15 @@ Call `jobInsuranceBinder.bindForJob` when a later phase needs a policy for a job
 
 ## Payments
 
-Sandbox only. There is no Stripe integration and no charge in this phase.
+Phase 2 checkout has one payment adapter, `getPaymentAdapter` in `src/modules/payments/adapter.ts`. With no Stripe key, that adapter is the sandbox. It accepts two test card numbers and declines the rest. It does not call a bank, does not store the card number, and does not create a job when the card is declined.
+
+A `sk_live_` key is refused. A `sk_test_` key is also refused until Stripe.js is connected in this same module. Raw card numbers will not be sent to Stripe. Do not add a second payment provider beside this module.
+
+Tax is shown as not calculated and stored as 0 cents. Discounts are none. Cancellation terms remain unapproved, so checkout says that instead of inventing a policy.
+
+## Booking coverage
+
+`accepts_bookings` on a market coverage is the only switch that lets an address through checkout. The seed turns it on for ZIP 97128, McMinnville, inside the Oregon recruitment market. That lets a developer complete a sandbox purchase. It does not mean a contractor is available, and it does not make Oregon a special case in the schema. Every other address is offered a waitlist. Unsupported properties are refused and are not waitlisted into dispatch.
 
 ## Preserved legacy application
 

@@ -10,6 +10,6 @@ Business-rule inserts require `app.is_super_admin()`. A homeowner or finance adm
 
 A contractor business owner can submit a trade license only with status `submitted`. Setting `verified` requires a super administrator.
 
-Sign-in and sign-up are rate-limited in the server process. That limiter does not survive multiple instances. Customer addresses, payment methods, and evidence files are not collected in this phase.
+Sign-in, sign-up, address checks, waitlist joins, and checkout are rate-limited in the server process. That limiter does not survive multiple instances. Checkout stores the property address for the homeowner. It does not store the sandbox card number. Evidence files are not collected. Homeowners can read their own bookings through row-level security. They are not granted inserts on jobs.
 
 `AUTH_SECRET` must be set in production. Do not commit passwords or connection strings.

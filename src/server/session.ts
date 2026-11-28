@@ -9,6 +9,17 @@ export type CurrentSession = {
   roles: string[];
 };
 
+export async function persistSession(token: string, expires: Date): Promise<void> {
+  const store = await cookies();
+  store.set(SESSION_COOKIE, token, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    expires,
+  });
+}
+
 export async function getSession(): Promise<CurrentSession | null> {
   const store = await cookies();
   const token = store.get(SESSION_COOKIE)?.value;

@@ -1,6 +1,6 @@
 # Operations
 
-This phase runs locally. There is no production deployment, payment provider, email provider, or carrier.
+This phase runs locally. There is no production deployment, email provider, or insurance carrier. Payments are the sandbox adapter unless `STRIPE_SECRET_KEY` is set, in which case the app refuses to run checkout rather than guessing. A live Stripe key is refused.
 
 ```sh
 npm install

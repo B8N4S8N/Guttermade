@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { placeBooking } from "../src/modules/bookings/checkout";
 import { decideServiceEligibility } from "../src/modules/contractors/eligibility";
 import { withRole } from "../src/modules/db/sql";
 import {
@@ -81,28 +82,46 @@ describe("contractor paths and insurance", () => {
       }),
     ).rejects.toBeInstanceOf(JobInsuranceNotConfiguredError);
 
-    await executor.query(
-      `INSERT INTO bookings (id, customer_user_id, status) VALUES ($1, $2, 'draft')`,
-      ["34000000-0000-4000-8000-000000000001", ownerId],
-    );
-    await executor.query(
-      `INSERT INTO jobs (
-         id, booking_id, service_product_id, price_version_id, requires_trade_license, status
-       ) VALUES ($1, $2, $3, $4, false, 'draft')`,
-      [
-        "33000000-0000-4000-8000-000000000001",
-        "34000000-0000-4000-8000-000000000001",
-        "11000000-0000-4000-8000-000000000001",
-        "11000000-0000-4000-8000-000000000011",
-      ],
+    const booked = await placeBooking(executor, ownerId, {
+      line1: "100 NE Baker St",
+      city: "McMinnville",
+      stateCode: "OR",
+      postalCode: "97128",
+      pin: null,
+      serviceSlug: "single-story-gutter-cleaning",
+      propertyUse: "residential",
+      stories: "1",
+      exteriorAccess: "yes",
+      unusualHeight: false,
+      guardsBlockService: false,
+      safetyBlocksService: false,
+      accessNotes: "",
+      gateNotes: "",
+      pets: "",
+      gutterGuards: "none",
+      unusualFeatures: "",
+      detachedStructures: "",
+      preference: "earliest",
+      requestedDate: null,
+      requestedWindow: null,
+      customerName: "Owner Example",
+      customerPhone: "5035550101",
+      cardNumber: "4242424242424242",
+      idempotencyKey: "33000000-0000-4000-8000-000000000099",
+    });
+    expect(booked.ok).toBe(true);
+    const job = await executor.query<{ id: string }>(
+      "SELECT id FROM jobs WHERE booking_id = $1",
+      [booked.ok ? booked.bookingId : null],
     );
 
     await expect(
       executor.query(
-        `INSERT INTO job_insurance_bindings (job_id, status, provider_key)
-         VALUES ($1, 'bound', 'fake-carrier')`,
-        ["33000000-0000-4000-8000-000000000001"],
+        `UPDATE job_insurance_bindings
+         SET status = 'bound', provider_key = 'fake-carrier'
+         WHERE job_id = $1`,
+        [job.rows[0]?.id],
       ),
-    ).rejects.toThrow(/check constraint|violates/i);
+    ).rejects.toThrow(/check constraint/i);
   });
 });
