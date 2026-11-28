@@ -1,6 +1,4 @@
-# .github/workflows/build.yml
-
-name: Type Check
+name: Test
 on:
   push:
     branches:
@@ -11,13 +9,15 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v2
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 14.x
-      - run: |
-          yarn 
-          yarn type-check
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run type-check
+      - run: npm run lint
+      - run: npm test

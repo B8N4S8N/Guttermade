@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f8f9f8;
+  --surface: #ffffff;
+  --foreground: #101310;
+  --muted: #66706a;
+  --primary: #16794b;
+  --primary-hover: #11663f;
+  --border: #e3e7e3;
+  --dark-surface: #141815;
+  --success: #168653;
+  --warning: #b7791f;
+  --error: #c03939;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #101310;
+  --surface: #141815;
+  --foreground: #f8f9f8;
+  --muted: #b7c2bb;
+  --primary: #16794b;
+  --primary-hover: #11663f;
+  --border: #2a332e;
+  --success: #3daf78;
+  --warning: #e2b15a;
+  --error: #f0a0a0;
+  color-scheme: dark;
+}
+
+html {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+dialog {
+  margin: auto;
+  color: inherit;
+  background: var(--surface);
+}
+
+dialog::backdrop {
+  background: rgb(16 19 16 / 0.56);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
