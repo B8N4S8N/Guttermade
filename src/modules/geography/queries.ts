@@ -11,6 +11,7 @@ export type SeededMarket = {
     city: string;
     county: string;
     postalCode: string | null;
+    bookable: boolean;
   }>;
 };
 
@@ -43,11 +44,18 @@ export async function listSeededMarkets(sql: Sql): Promise<SeededMarket[]> {
     city: string;
     county: string;
     postal_code: string | null;
+    bookable: boolean;
   }>(`
     SELECT county.state_code,
            city.name AS city,
            county.name AS county,
-           postal.code AS postal_code
+           postal.code AS postal_code,
+           EXISTS (
+             SELECT 1
+             FROM market_coverages AS coverage
+             WHERE coverage.postal_code_id = postal.id
+               AND coverage.accepts_bookings
+           ) AS bookable
     FROM cities AS city
     JOIN counties AS county ON county.id = city.county_id
     LEFT JOIN postal_codes AS postal ON postal.city_id = city.id
@@ -67,6 +75,7 @@ export async function listSeededMarkets(sql: Sql): Promise<SeededMarket[]> {
         city: place.city,
         county: place.county,
         postalCode: place.postal_code,
+        bookable: place.bookable,
       })),
   }));
 }

@@ -14,7 +14,11 @@ Rules: `business_rule_versions`, `business_rules`, `platform_settings`, `audit_l
 
 Geography: `countries`, `states`, `counties`, `cities`, `postal_codes`, `markets`, `market_coverages`, `geographic_boundaries`.
 
-Later workflows, unused by this phase: `bookings`, `booking_status_events`, `jobs`, `job_assignments`, `job_insurance_bindings`, `ledger_entries`.
+Booking: `properties`, `bookings`, `booking_status_events`, `customer_payments`, `service_area_waitlist`, plus the Phase 1 `jobs` and `job_insurance_bindings` rows created after an accepted sandbox payment.
+
+`market_coverages.accepts_bookings` is separate from market status. A recruitment market can have one bookable ZIP without meaning a contractor is available. A database trigger rejects a job unless that payment, eligibility, price, and coverage all match.
+
+Still unused by this phase: `job_assignments` and `ledger_entries`.
 
 `job_assignments` allows one row per job with `active_assignment = true`. Ledger rows use nonnegative cents plus a debit or credit direction, and `event_key` is unique. The application role is not granted writes on bookings, jobs, assignments, insurance bindings, or the ledger.
 

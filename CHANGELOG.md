@@ -13,6 +13,9 @@
 - A license record and verification status for a future licensed-company path, left disabled. An insurance module boundary that refuses to bind a policy.
 - Tests for the two launch prices, proposed-default rule metadata, and the rule that a non-administrator cannot change business rules.
 - `PRD.md`, `DECISIONS.md`, and this changelog.
+- Phase 2 homeowner booking: landing page, address check, booking wizard, sandbox payment, confirmation, and a customer dashboard for a real booking.
+- A postal coverage can accept bookings without claiming contractor coverage. The seed allows ZIP 97128 only.
+- A database trigger that refuses a marketplace job without an accepted sandbox payment, an eligible property, and a bookable postal code.
 
 ### Fixed
 

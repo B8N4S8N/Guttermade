@@ -3,3 +3,5 @@
 - Create SQL functions that read a table only after that table exists. Postgres checks SQL-language function bodies at creation time.
 - A launch-seed assertion that exactly two services are active belongs in the seed migration and in tests. Do not turn that count into a permanent schema constraint if later services must be configurable.
 - Next.js 16 blocks the development HMR socket when the page origin is not the hostname the dev server started as. Opening the app at 127.0.0.1 while the server started as localhost returns a raw "Unauthorized" body, the debug channel never completes, and client components never hydrate. List that host in `allowedDevOrigins`.
+- A declined checkout has to commit the failed payment and return. Throwing after that insert rolls the failure back, so the booking and the "no job" record both disappear.
+- `redirect()` in a server action has to stay outside the `try` that reports errors. Next.js throws `NEXT_REDIRECT`, and catching it shows an error page instead of the confirmation.

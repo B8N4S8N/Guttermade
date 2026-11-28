@@ -1,8 +1,8 @@
 # GutterMade
 
-GutterMade is a two-sided marketplace for residential gutter cleaning. Homeowners buy a standard service. Approved contractors claim the purchased job. This repository currently contains the Phase 1 foundation: the application shell, design system, authentication, roles, database, launch catalog, and geographic model.
+GutterMade is a two-sided marketplace for residential gutter cleaning. Homeowners buy a standard service. Approved contractors will later claim the purchased job. This repository contains the Phase 1 foundation and Phase 2 homeowner booking.
 
-Booking, payments, job claiming, deadlines, and payouts are later phases. Nothing in this build charges a card or invents reviews, availability, or statistics.
+Checkout uses one sandbox payment adapter. It does not charge a bank. A declined sandbox card does not create a job. The only seeded place that can accept a booking is McMinnville, ZIP 97128, and that is not a claim that a contractor is available. Other addresses can join a waitlist. Nothing in this build invents reviews, coverage, or statistics.
 
 ## Setup
 
@@ -48,6 +48,9 @@ Set `AUTH_SECRET` to a long random value before any production deployment. Sessi
 - Business rule edits append a new version and require the super administrator role, in the application and in row-level security.
 - Oregon is the first seeded recruitment market. The schema is country, state, county, city, ZIP code, and polygon.
 - Licensed contracting and per-job insurance are stored as boundaries and are off.
+- A marketplace job is inserted only after the sandbox adapter accepts a card, and only for an eligible residential property in a postal coverage with `accepts_bookings`.
+
+Sandbox cards, entered only at checkout and not stored: `4242424242424242` succeeds, `4000000000000077` authorizes, and `4000000000000002` declines.
 
 Product requirements are in `PRD.md`. Decisions and unresolved legal items are in `DECISIONS.md`.
 

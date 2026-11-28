@@ -10,14 +10,20 @@ export async function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-border bg-background/95">
-      <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-3 px-4 py-3">
-        <Link href="/" className="min-h-11 inline-flex items-center pr-2">
+      <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3">
+        <Link href="/" className="order-1 mr-auto inline-flex min-h-11 items-center pr-2 sm:mr-0">
           <Wordmark />
         </Link>
-        <nav aria-label="Primary" className="flex flex-1 flex-wrap items-center gap-1">
+        <div className="order-2 sm:order-3">
+          <ThemeToggle initialDark={theme === "dark"} />
+        </div>
+        <nav aria-label="Primary" className="order-3 flex w-full flex-wrap items-center gap-1 sm:order-2 sm:w-auto sm:flex-1">
           <HeaderLink href="/markets">Markets</HeaderLink>
           {session ? (
-            <HeaderLink href="/account">Account</HeaderLink>
+            <>
+              <HeaderLink href="/bookings">Bookings</HeaderLink>
+              <HeaderLink href="/account">Account</HeaderLink>
+            </>
           ) : (
             <HeaderLink href="/sign-in">Sign in</HeaderLink>
           )}
@@ -25,7 +31,6 @@ export async function SiteHeader() {
             <HeaderLink href="/admin/rules">Business rules</HeaderLink>
           ) : null}
         </nav>
-        <ThemeToggle initialDark={theme === "dark"} />
       </div>
     </header>
   );
