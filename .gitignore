@@ -1,7 +1,9 @@
-**/node_modules
-**.next
-**.env
-**.DS_Store
-**.vercel
-**.git
-package-lock.json
+node_modules
+.next
+.env
+.env.local
+.DS_Store
+.vercel
+.data
+coverage
+*.tsbuildinfo

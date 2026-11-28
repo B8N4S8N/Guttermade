@@ -1,131 +1,56 @@
+# GutterMade
 
-<p align="center">
-  <a href="https://guttermade-store.vercel.app/">
-    <img src="https://scontent-sea1-1.xx.fbcdn.net/v/t39.30808-6/298663900_1074036903505410_8493396802770755566_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=09cbfe&_nc_ohc=zdJwqaYZG1QAX9R7gAC&_nc_ht=scontent-sea1-1.xx&oh=00_AT-T0wCw-qcWSoJUBQ-BliDmh7e1cbm3dSEL3osno2mHrQ&oe=63087DD3" height="96">
-    <h3 align="center">GutterMade</h3>
-  </a>
-</p>
+GutterMade is a two-sided marketplace for residential gutter cleaning. Homeowners buy a standard service. Approved contractors claim the purchased job. This repository currently contains the Phase 1 foundation: the application shell, design system, authentication, roles, database, launch catalog, and geographic model.
 
-<p align="center">
-  Welcome to the world's first fully user owned De-Commerce platform, supported by sales from the world's first fully open source yet trademarked brand.
-</p>
+Booking, payments, job claiming, deadlines, and payouts are later phases. Nothing in this build charges a card or invents reviews, availability, or statistics.
 
-<p align="center">
-  <a href="#introduction"><strong>Introduction</strong></a> ·
-  <a href="#development"><strong>Development</strong></a> ·
-  <a href="https://guttermade-store.vercel.app//"><strong>Demo</strong></a> ·
-  <a href="#contributing"><strong>Contributing</strong></a> .
-  <a href="#community"><strong>Community</strong></a>
-</p>
-<br/>
+## Setup
 
-## Introduction
-
-GutterMade is the world's first open source, trademarked, brand that wants to be fully owned by you.  The user.  When you connect with us you connect with a worldwide network of quality curated manufacturers and distributors of quality products.  Every item is made upon order, so every piece is custom made for your customer. 
-
-Multi-tenant applications serve multiple customers across different subdomains/custom domains with a single unified codebase.
-
-## Features
-
-- **Custom domains**: Subdomain and custom domains support with [Edge Functions](https://vercel.com/features/edge-functions) and the [Vercel Domains API](https://domains-api.vercel.app/).
-- **IPFS**: Use [IPFS](https://ipfs.io/) to store your content and images.
-- **Sign-In with Ethereum**: [Sign-In with Ethereum](https://login.xyz/) is a new form of authentication that enables users to control their digital identity with their Ethereum account and ENS profile instead of relying on a traditional intermediary.
-- **Lens Social Graph**: Use [Lens Protocol](https://lens.dev/) to create a new decentralized social graph.
-
-## Development
-
-### Run locally
-
-Install dependencies
+Requirements: Node.js 22.
 
 ```sh
-yarn --ignore-engines
+npm install
+npm test
+npm run dev
 ```
 
-Config environment variables
+Open http://localhost:3000. `127.0.0.1` is also allowed for the dev server.
+
+With no `DATABASE_URL`, the app creates a local Postgres-compatible database in `.data/pglite` and applies `db/migrations`. Delete `.data` to reset that database.
+
+To use your own Postgres database:
 
 ```sh
-# Must set valid values for
-# - DATABASE_URL
-# - SECRET
-# - NEXT_PUBLIC_INFURA_PROJECT_ID
-# - NEXT_PUBLIC_INFURA_SECRET
-# - POLYGON_RPC
-# - PRIVATE_KEY
-mv .env.example .env
+# DATABASE_URL=postgresql://localhost:5432/guttermade
+npm run db:migrate
 ```
 
-Init database
+Copy `.env.example` if you want a file for local variables. Do not commit secrets.
+
+### Local accounts
+
+Authentication is one local development adapter, marked in `src/modules/auth/local-dev-adapter.ts`. It is the stand-in for Supabase Auth. Do not add a second login system.
+
+Create a homeowner from the sign-in page. Create a super administrator from the shell:
 
 ```sh
-npx prisma db push
+LOCAL_DEV_ADMIN_EMAIL=you@example.com LOCAL_DEV_ADMIN_PASSWORD='a-long-password' npm run auth:create-admin
 ```
 
-Run in development mode
+The password needs at least 12 characters. The script refuses an email that already exists.
 
-```sh
-yarn dev
-```
+Set `AUTH_SECRET` to a long random value before any production deployment. Session tokens are HMAC-signed with it. Local development uses a fixed dev-only fallback.
 
-### Run on Vercel
+## What is enforced
 
-Install dependencies
+- The seeded active catalog is single-story gutter cleaning at 19900 cents and two-story at 24900 cents.
+- Further services can be added later as data. This phase does not seed them.
+- Business rule edits append a new version and require the super administrator role, in the application and in row-level security.
+- Oregon is the first seeded recruitment market. The schema is country, state, county, city, ZIP code, and polygon.
+- Licensed contracting and per-job insurance are stored as boundaries and are off.
 
-```sh
-yarn --ignore-engines
-```
+Product requirements are in `PRD.md`. Decisions and unresolved legal items are in `DECISIONS.md`.
 
-Set up your MySQL database(ex: PlanetScale)
+## Earlier code
 
-```sh
-# Prerequisite: You need to have the PlanetScale CLI installed. https://docs.planetscale.com/concepts/planetscale-environment-setup
-# Create a new account with PlanetScale.
-# Using the PlanetScale CLI, create a new database called guttermade.
-pscale db create guttermade
-
-# Next, connect to the database branch:
-pscale connect guttermade main
-
-# In a different terminal window, use the db push command to push the schema defined in prisma/schema.prisma:
-npx prisma db push
-
-## Now that the initial schema has been added, promote your main branch to production:
-pscale branch promote guttermade main
-```
-
-Get PlanetScale [connection](https://docs.planetscale.com/concepts/connection-strings)
-
-[Deploy to Vercel](https://vercel.com/guides/nextjs-multi-tenant-application#5.-deploy-to-vercel)
-
-## Built on open source
-
-guttermade is built on following awesome open source projects:
-
-- [Next.js](https://nextjs.org/) as the React framework
-- [Tailwind](https://tailwindcss.com/) for CSS styling
-- [Prisma](https://prisma.io/) as the ORM for database access
-- [PlanetScale](https://planetscale.com/) as the database (MySQL)
-- [NextAuth.js](https://next-auth.js.org/) for authentication
-- [Vercel](http://vercel.com/) for deployment
-- [Ethers](https://docs.ethers.io/v5/) for Ethereum interaction
-- [Wagmi](https://wagmi.sh/) as React Hooks library for Ethereum
-- [IPFS](https://ipfs.io/) for storing images and content
-- [Lens](https://lens.dev/) as the decentralized social graph
-- [Apollo](https://www.apollographql.com/) for GraphQL
-- [SWR](https://swr.now.sh/) for data fetching
-- [Stripe](https://stripe.com/) for fiat payment processing and card issuing
-- [SnipCart](https://snipcart.com/) for automatic cart management
-- [Balancer](https://docs.balancer.fi/products/balancer-pools/managed-pools) for DAO liquidty management with AAVE boosted automated index funds with Circuit Breakers to protect from malicious/compromised tokens
-- [AAVE](https://aave.com/) for lending and borrowing
-- [Polygon](https://polygon.technology/) for blockchain speed, performance, and privacy
-- [Chainlink](https://chain.link/) for randomness, oracles, and off chain data in order to automate transactions and facilitate buyers/sellers lotteries 
-- [Headlessdropshipping](https://headlessdropshipping.com/) for the store stack
-- []()
-- []()
-## Contributing
-
-[Open an issue](https://github.com/b8n4s8n/guttermade/issues) if you believe you've encountered a bug with the starter kit.
-
-## Community
-
-[Join the discord](https://discord.gg/hSpfBehp) to get help, ask questions, and discuss features.
+`legacy/platforms-starter/` keeps the previous Next.js 12 pages application. It is not part of this build. See `legacy/platforms-starter/LEGACY.md`.
